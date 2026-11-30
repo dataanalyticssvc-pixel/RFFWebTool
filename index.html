@@ -521,7 +521,6 @@ tr:last-child td{border-bottom:none}
     <div class="row">
       <button class="btn ghost" id="back-landing" type="button">Back</button>
       <button class="btn" id="start" disabled>Continue to priorities</button>
-      <span class="fine">About 7 minutes. We do not ask for your name or contact details.</span>
     </div>
   </section>
 
@@ -730,7 +729,7 @@ var TRADEOFFS = [
   rightDesc:"Each school can match what its students and neighbors need, but schools may feel more different from each other."},
  {id:"instruction_model",cat:"Learning & School Design",prompt:"Future instruction should take place…",
   left:"A mix of in-person and online learning",
-  right:"In person learning",
+  right:"In-person learning",
   leftDesc:"There is more flexibility in when and where students learn, but less time together in the same room.",
   rightDesc:"Students and teachers learn together in the same space, but there is less flexibility."},
  {id:"classroom_design",cat:"Learning & School Design",prompt:"When considering how classrooms are designed…",
@@ -825,7 +824,7 @@ var TIERS = {
   [15,"Specialized schools across the district","Many schools focus on one area.","This choice builds schools around a focus such as arts or sciences, where students and staff build close communities. Costs may be higher.",["Schools that focus on one area","Close communities of students and staff","The highest cost of the three"]]
  ],
  tech:[
-  [3,"Shared devices, mostly in person","Devices are shared and most learning is in person.","Students use shared laptops or tablets in classrooms when needed. Students and teachers learn together in the same space, with less flexibility in when and where learning happens.",["Shared devices in classrooms","Learning mostly in person","Lowest cost"]],
+  [3,"Shared devices, mostly in-person","Devices are shared and most learning is in-person.","Students use shared laptops or tablets in classrooms when needed. Students and teachers learn together in the same space, with less flexibility in when and where learning happens.",["Shared devices in classrooms","Learning mostly in-person","Lowest cost"]],
   [5,"A device for every student","A laptop or tablet ready for class and homework.","This choice makes sure every student has a working device, and sets aside money to replace devices as they age.",["A laptop or tablet for every student","A regular replacement cycle","Moderate cost"]],
   [8,"A device for every student plus hybrid and online options","Devices plus a mix of in-person and online learning.","This choice gives every student a device and adds hybrid learning, a mix of in-person and online. There is more flexibility in when and where students learn, but less time together in the same room.",["A device for every student","Hybrid and online learning options","More flexibility, with less time together in the same room"]]
  ],
@@ -967,7 +966,7 @@ function renderTqSummary(){
         (me?'<span class="tqs-pick">Your choice</span>':'')+'<h3>'+esc(title)+'</h3><p>'+esc(desc)+'</p></div>';
     }
     var chosenTxt=v?(side==="left"?q.left:q.right):"No answer yet";
-    return '<li><details class="tqs-item"><summary><span class="tqs-q">'+esc(q.prompt)+'</span>'+
+    return '<li><details class="tqs-item"><summary><span class="tqs-q">Question '+(i+1)+'. '+esc(q.prompt)+'</span>'+
       '<span class="tqs-a"><i class="deg">'+(v?(strong?"Strongly":"Somewhat"):"")+'<span class="sr"> prefer</span></i> '+(v?(side==="left"?"A: ":"B: "):"")+esc(chosenTxt)+'</span></summary>'+
       '<div class="tqs-body"><div class="tqs-grid">'+
         opt("left","A",q.left,q.leftDesc)+
@@ -1176,10 +1175,10 @@ function renderReview(){
   $("#rv-note").textContent = !complete() ? "Choose a level in every category before you submit." : (left>0 ? "You have $"+left+" left. You can change a choice or submit as is." : "You used every dollar.");
   $("#picklist").innerHTML=S.picks.map(function(id){return pickRow(id,true);}).join("");
 
-  $("#tradeoff-review-list").innerHTML=TRADEOFFS.map(function(q){
+  $("#tradeoff-review-list").innerHTML=TRADEOFFS.map(function(q,i){
     var v=S.tradeoffs[q.id], side=(v==="L1"||v==="L2")?q.left:q.right;
     var strong=(v==="L2"||v==="R2");
-    return '<li><span class="q">'+esc(q.prompt)+'</span><span class="a"><i class="deg">'+(strong?"Strongly":"Somewhat")+'<span class="sr"> prefer</span></i> '+esc(side)+'</span></li>';
+    return '<li><span class="q">Question '+(i+1)+'. '+esc(q.prompt)+'</span><span class="a"><i class="deg">'+(strong?"Strongly":"Somewhat")+'<span class="sr"> prefer</span></i> '+esc(side)+'</span></li>';
   }).join("");
   var det=$("#rv-tq"); if(det) det.open = window.innerWidth>=960;
   $("#send").disabled = !complete() || overBudget() || S.saving;
